@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Builds
+dist/
+server/dist/
+build/
+
+# Environment & secrets — NEVER commit
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+
+# Vite / TS cache
+.vite/
+*.tsbuildinfo
+
+# tsc-emitted vite config artifacts (must not shadow vite.config.ts)
+vite.config.js
+vite.config.d.ts
+
+# Temporary debug / diagnostic scripts
+server/src/scripts/_*.ts
+.sv_markers/
+
+# Arena workspace temp
+.arena/
