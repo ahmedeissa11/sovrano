@@ -144,7 +144,7 @@ export default function ProductForm() {
         </div>
         <div className="ad-grid-2">
           <div className="ad-field">
-            <label>Price (USD)</label>
+            <label>Price (EGP)</label>
             <input className="ad-input" type="number" min="0" value={form.price} onChange={(e) => set('price', e.target.value)} />
           </div>
           <div className="ad-field">
