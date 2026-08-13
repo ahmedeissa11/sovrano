@@ -102,6 +102,31 @@ export default function Footer() {
           </p>
           <p className="footer__locale">Maison Horlogère · Est. MMXXV</p>
         </div>
+
+        <div className="footer__social">
+          <a
+            className="footer__social-link"
+            href="https://www.instagram.com/sovrano_111?igsh=MTFxOWNnMXlzMWhlMA%3D%3D&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SOVRANO on Instagram"
+          >
+            <svg
+              className="footer__social-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+        </div>
       </div>
     </footer>
   )

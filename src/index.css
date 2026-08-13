@@ -1172,6 +1172,44 @@ a.logo:hover .logo__word,
   letter-spacing: 0.04em;
 }
 
+/* Instagram link — centred at the very bottom of the footer */
+.footer__social {
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--t-med) var(--ease-out);
+}
+
+.footer__social-link:hover {
+  color: var(--gold-soft);
+}
+
+.footer__social-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+  transition: color var(--t-med) var(--ease-out);
+}
+
+.footer__social-link:hover .footer__social-icon {
+  color: var(--gold-soft);
+}
+
 @media (max-width: 760px) {
   .footer__top {
     grid-template-columns: 1fr;
