@@ -1,3 +1,5 @@
+import { DEMO_IMAGE_PATHS } from './demoImages'
+
 /**
  * Registry of image paths that currently have real photography supplied.
  *
@@ -11,6 +13,8 @@ export const REAL_PHOTOS = new Set<string>([
   '/images/hero.jpg',
   '/images/watches.jpg',
   '/images/accessories.jpg',
+  // ── DEMO placeholders (visual-only; see src/data/demoImages.ts) ──
+  ...DEMO_IMAGE_PATHS,
 ])
 
 export const hasPhoto = (src: string): boolean =>
