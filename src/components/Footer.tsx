@@ -126,6 +126,31 @@ export default function Footer() {
             </svg>
             <span>Instagram</span>
           </a>
+
+          <a
+            className="footer__social-link"
+            href="https://www.tiktok.com/@sovrano_111"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SOVRANO on TikTok"
+          >
+            <svg
+              className="footer__social-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M14 4v9.2" />
+              <path d="M14 4c.5 2.2 2.2 3.7 4.3 4" />
+              <circle cx="10.2" cy="13.7" r="3.3" />
+            </svg>
+            <span>TikTok</span>
+          </a>
         </div>
       </div>
     </footer>
