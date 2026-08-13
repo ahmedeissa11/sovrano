@@ -55,7 +55,8 @@ export default function Checkout() {
     // Send the real order to the backend.
     setSubmitting(true)
     try {
-      const res = await fetch('/api/orders', {
+      const API_BASE = (import.meta.env.VITE_API_URL ?? '/api').replace(/\/$/, '')
+      const res = await fetch(`${API_BASE}/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
