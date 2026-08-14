@@ -2526,3 +2526,58 @@ a.logo:hover .logo__word,
 .notfound .btn {
   margin-top: 0.8rem;
 }
+
+/* ============================================================
+   PREMIUM MOTION ENHANCEMENTS
+   CSS-only, layered on the existing motion system. Slow, subtle,
+   compositor-friendly (transform / opacity / box-shadow only — no
+   layout shifts, no JS, no scroll listeners). Fully neutralised under
+   prefers-reduced-motion by the global override near the top of the file.
+   ============================================================ */
+
+/* Product card — gentle lift + soft depth + a faint gold hairline on hover.
+   (The image zoom already exists above; this adds the card-level lift so the
+   whole piece feels like it rises toward the viewer.) */
+.pcard {
+  transition: transform var(--t-med) var(--ease-out);
+}
+.pcard:hover {
+  transform: translateY(-6px);
+}
+.pcard__media {
+  transition: box-shadow var(--t-med) var(--ease-out);
+}
+.pcard:hover .pcard__media {
+  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(200, 169, 106, 0.16);
+}
+
+/* Buttons — a touch more press feedback */
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Product-detail thumbnails — subtle grow on hover */
+.pd__thumb {
+  transition: opacity var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out),
+    transform var(--t-med) var(--ease-out);
+}
+.pd__thumb:hover {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+/* Footer social links — lift + icon grow on hover */
+.footer__social-link {
+  transition: color var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
+}
+.footer__social-link:hover {
+  color: var(--gold-soft);
+  transform: translateY(-2px);
+}
+.footer__social-icon {
+  transition: color var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
+}
+.footer__social-link:hover .footer__social-icon {
+  color: var(--gold-soft);
+  transform: scale(1.1);
+}
