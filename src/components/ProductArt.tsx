@@ -20,14 +20,32 @@ const modeFor = (product: Product): ArtMode => {
 }
 
 /**
- * Resolve the best available image src for a product:
- *   1. Real photography (a Supabase Storage URL or a registered real path) wins.
+ * Resolve the best available image src for a product at a given gallery angle:
+ *   1. The REAL photo at the requested gallery index wins (a Supabase Storage
+ *      URL or a registered real path). This is what makes a multi-image gallery
+ *      show each distinct uploaded image instead of repeating the primary.
  *   2. Otherwise a visual-only DEMO image suited to the product type.
  *
- * Production product data is never changed — this only selects what to render.
+ * `angle` is the gallery/thumbnail index (0 = primary). When omitted (e.g. on
+ * product cards / cart), the primary image is used. Single-image products and
+ * demo/SVG fallback products behave exactly as before. Production data is never
+ * changed — this only selects what to render.
  */
-function resolveProductImage(product: Product, angle?: string | number): string {
-  if (product.image && hasPhoto(product.image)) return product.image
+export function resolveProductImage(product: Product, angle?: string | number): string {
+  // Real photos live in product.gallery (the full ordered list); fall back to a
+  // single-item list built from the primary image.
+  const gallery =
+    product.gallery && product.gallery.length > 0
+      ? product.gallery
+      : product.image
+        ? [product.image]
+        : []
+
+  const idx = typeof angle === 'number' ? angle : 0
+  const candidate = gallery[idx] ?? product.image ?? ''
+
+  // Real photo for this specific angle wins; otherwise keep the demo fallback.
+  if (candidate && hasPhoto(candidate)) return candidate
   return demoImageFor(product, angle)
 }
 
