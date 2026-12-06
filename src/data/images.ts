@@ -11,6 +11,7 @@ import { DEMO_IMAGE_PATHS } from './demoImages'
  */
 export const REAL_PHOTOS = new Set<string>([
   '/images/hero.jpg',
+  '/images/hero-mobile.jpg',
   '/images/watches.jpg',
   '/images/accessories.jpg',
   // ── DEMO placeholders (visual-only; see src/data/demoImages.ts) ──

@@ -45,8 +45,11 @@ export function resolveProductImage(product: Product, angle?: string | number): 
   const candidate = gallery[idx] ?? product.image ?? ''
 
   // Real photo for this specific angle wins; otherwise keep the demo fallback.
+  // Demo photos are one-per-product on purpose: a gallery must never show a
+  // DIFFERENT piece at another angle. The product page fakes extra angles by
+  // cropping the same photograph (see ProductDetails).
   if (candidate && hasPhoto(candidate)) return candidate
-  return demoImageFor(product, angle)
+  return demoImageFor(product)
 }
 
 interface ProductArtProps {

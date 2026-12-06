@@ -3,17 +3,27 @@ import ProductImage from '../components/ProductImage'
 import BrandArt from '../components/BrandArt'
 
 const HERO_IMG = '/images/hero.jpg'
+const HERO_IMG_MOBILE = '/images/hero-mobile.jpg'
 
 export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero__media">
-        <ProductImage
-          src={HERO_IMG}
-          alt="A gold WAQT automatic watch photographed on black volcanic stone"
-          eager
-          fallback={<BrandArt mode="watch" seed="hero" glow />}
-        />
+        <div className="hero__shot hero__shot--desktop">
+          <ProductImage
+            src={HERO_IMG}
+            alt="A gold WAQT automatic watch photographed on black volcanic stone"
+            eager
+            fallback={<BrandArt mode="watch" seed="hero" glow />}
+          />
+        </div>
+        <div className="hero__shot hero__shot--mobile">
+          <ProductImage
+            src={HERO_IMG_MOBILE}
+            alt="A gold WAQT automatic watch with a black dial resting on volcanic stone"
+            fallback={<BrandArt mode="watch" seed="hero" glow />}
+          />
+        </div>
       </div>
       <div className="hero__overlay" aria-hidden="true" />
 

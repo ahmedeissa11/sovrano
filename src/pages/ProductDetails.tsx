@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useProduct, useRelated } from '../hooks/useCatalog'
 import { useCart } from '../context/CartContext'
 import { formatPrice } from '../lib/format'
 import ProductArt from '../components/ProductArt'
+import { hasPhoto } from '../data/images'
 import QuantityStepper from '../components/QuantityStepper'
 import SectionHeading from '../components/SectionHeading'
 import ProductGrid from '../components/ProductGrid'
@@ -28,16 +29,20 @@ export default function ProductDetails() {
     setAdded(false)
   }, [id])
 
-  // Mobile sticky purchase bar: show it only once the main buy row is out of view.
+  // Mobile sticky purchase bar: appears once the main buy row has scrolled away.
   useEffect(() => {
-    const el = purchaseRef.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(
-      ([entry]) => setShowBar(!entry.isIntersecting),
-      { rootMargin: '0px 0px -10% 0px' },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
+    const onScroll = () => {
+      const el = purchaseRef.current
+      if (!el) return
+      setShowBar(el.getBoundingClientRect().bottom < 0)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [product?.id])
 
   // Hooks must run unconditionally — before the early return.
@@ -58,7 +63,23 @@ export default function ProductDetails() {
     )
   }
 
-  const galleryCount = product.gallery && product.gallery.length ? product.gallery.length : 1
+  // A real multi-photo gallery is shown as-is. For demo photography we show one
+  // honest photograph and derive "angles" as crops of that same shot, so the
+  // gallery never implies a different piece.
+  const galleryList =
+    product.gallery && product.gallery.length ? product.gallery : product.image ? [product.image] : []
+  const realGallery = galleryList.some((src) => hasPhoto(src))
+  const DEMO_ANGLES: { pos: string; zoom: number }[] = [
+    { pos: '50% 50%', zoom: 1 },
+    { pos: '50% 34%', zoom: 1.6 },
+    { pos: '50% 76%', zoom: 1.45 },
+  ]
+  const galleryCount = realGallery ? Math.max(galleryList.length, 1) : DEMO_ANGLES.length
+  const angleStyle = (index: number): CSSProperties | undefined => {
+    if (realGallery) return undefined
+    const a = DEMO_ANGLES[index % DEMO_ANGLES.length]
+    return { '--zoom': a.zoom, '--pos': a.pos } as CSSProperties
+  }
   const label = product.subcategory ?? product.category
   const soldOut = product.stock <= 0
   const low = product.stock > 0 && product.stock <= 3
@@ -100,8 +121,8 @@ export default function ProductDetails() {
         <div className="pd">
           {/* Gallery */}
           <div className="pd__gallery">
-            <div className="pd__main">
-              <ProductArt key={thumbIndex} product={product} seedSuffix={thumbIndex} glow />
+            <div className="pd__main" style={angleStyle(thumbIndex)}>
+              <ProductArt product={product} glow />
             </div>
 
             {galleryCount > 1 ? (
@@ -112,11 +133,14 @@ export default function ProductDetails() {
                     type="button"
                     role="tab"
                     aria-selected={i === thumbIndex}
-                    aria-label={`View image ${i + 1}`}
+                    aria-label={
+                      realGallery ? `View image ${i + 1}` : `View detail ${i + 1} of ${galleryCount}`
+                    }
                     className={`pd__thumb ${i === thumbIndex ? 'pd__thumb--active' : ''}`.trim()}
                     onClick={() => setThumbIndex(i)}
+                    style={angleStyle(i)}
                   >
-                    <ProductArt product={product} seedSuffix={i} />
+                    <ProductArt product={product} />
                   </button>
                 ))}
               </div>
