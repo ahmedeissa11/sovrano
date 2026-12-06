@@ -24,7 +24,7 @@ function Layout() {
     <div className="ad-layout ad">
       <aside className="ad-sidebar">
         <div className="ad-brand">
-          SOVRANO
+          WAQT
           <small>Admin</small>
         </div>
         {NAV.map((n) => (

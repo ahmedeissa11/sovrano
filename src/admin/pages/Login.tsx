@@ -23,7 +23,7 @@ export default function Login() {
   return (
     <div className="ad-login ad">
       <form className="ad-login-card" onSubmit={submit}>
-        <h1>SOVRANO</h1>
+        <h1>WAQT</h1>
         <div className="sub">Admin Access</div>
         {!isSupabaseConfigured ? (
           <p className="ad-err">

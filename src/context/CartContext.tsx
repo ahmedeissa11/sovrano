@@ -9,7 +9,7 @@ import {
 } from 'react'
 import type { CartItem, Product } from '../types'
 
-const STORAGE_KEY = 'sovrano_cart_v1'
+const STORAGE_KEY = 'waqt_cart_v1'
 
 interface CartContextValue {
   items: CartItem[]

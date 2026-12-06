@@ -21,22 +21,26 @@ export default function SectionHeading({
   const center = align === 'center'
   return (
     <div className={`shead ${center ? 'shead--center' : ''}`.trim()}>
-      <Reveal>
-        <p className="eyebrow">{eyebrow}</p>
-      </Reveal>
-      <Reveal delay={80}>
-        <h2 className="shead__title">{title}</h2>
-      </Reveal>
+      <div className="shead__top">
+        <div>
+          <Reveal>
+            <p className="eyebrow">{eyebrow}</p>
+          </Reveal>
+          <Reveal delay={70}>
+            <h2 className="shead__title">{title}</h2>
+          </Reveal>
+        </div>
+        {linkLabel && linkTo ? (
+          <Reveal delay={120}>
+            <Link to={linkTo} className="link-arrow shead__link">
+              {linkLabel}
+            </Link>
+          </Reveal>
+        ) : null}
+      </div>
       {description ? (
-        <Reveal delay={150}>
+        <Reveal delay={140}>
           <p className="shead__desc">{description}</p>
-        </Reveal>
-      ) : null}
-      {linkLabel && linkTo ? (
-        <Reveal delay={200}>
-          <Link to={linkTo} className="link-underline shead__link">
-            {linkLabel}
-          </Link>
         </Reveal>
       ) : null}
     </div>

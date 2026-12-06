@@ -28,7 +28,7 @@ export function createApp() {
   app.use('/api', createApiRouter(services))
 
   app.get('/', (_req, res) => {
-    res.json({ name: 'sovrano-api', docs: '/api', health: '/api/health' })
+    res.json({ name: 'waqt-api', docs: '/api', health: '/api/health' })
   })
 
   // Unmatched API routes → JSON 404 (before the generic error handler)

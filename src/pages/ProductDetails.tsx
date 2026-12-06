@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useProduct, useRelated } from '../hooks/useCatalog'
 import { useCart } from '../context/CartContext'
@@ -18,6 +18,8 @@ export default function ProductDetails() {
   const [thumbIndex, setThumbIndex] = useState(0)
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
+  const purchaseRef = useRef<HTMLDivElement>(null)
+  const [showBar, setShowBar] = useState(false)
 
   // Reset interaction state whenever the product changes.
   useEffect(() => {
@@ -25,6 +27,18 @@ export default function ProductDetails() {
     setQty(1)
     setAdded(false)
   }, [id])
+
+  // Mobile sticky purchase bar: show it only once the main buy row is out of view.
+  useEffect(() => {
+    const el = purchaseRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowBar(!entry.isIntersecting),
+      { rootMargin: '0px 0px -10% 0px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [product?.id])
 
   // Hooks must run unconditionally — before the early return.
   const related = useRelated(product, 3)
@@ -35,7 +49,7 @@ export default function ProductDetails() {
         <div className="container">
           <EmptyState
             title="Piece not found"
-            message="This piece does not exist or has been retired from the Maison."
+            message="This piece does not exist or has been retired from the collection."
             actionLabel="Browse the catalogue"
             actionTo="/shop"
           />
@@ -52,7 +66,7 @@ export default function ProductDetails() {
   const stockLabel = soldOut
     ? 'Currently unavailable'
     : low
-      ? `Low stock — only ${product.stock} remaining`
+      ? `Only ${product.stock} remaining`
       : 'In stock'
 
   const handleAdd = () => {
@@ -65,6 +79,9 @@ export default function ProductDetails() {
     setAdded(false)
   }
 
+  const categoryPath = product.category === 'Watches' ? '/watches' : '/accessories'
+  const categoryLabel = product.category === 'Watches' ? 'Watches' : 'Jewellery'
+
   return (
     <div className="page-fade page-pad">
       <div className="container">
@@ -74,12 +91,7 @@ export default function ProductDetails() {
               <Link to="/">Home</Link>
             </li>
             <li>
-              <Link to="/shop">Shop</Link>
-            </li>
-            <li>
-              <Link to={`/${product.category === 'Watches' ? 'watches' : 'accessories'}`}>
-                {product.category}
-              </Link>
+              <Link to={categoryPath}>{categoryLabel}</Link>
             </li>
             <li aria-current="page">{product.name}</li>
           </ol>
@@ -88,16 +100,9 @@ export default function ProductDetails() {
         <div className="pd">
           {/* Gallery */}
           <div className="pd__gallery">
-            <Reveal className="pd__main-wrap">
-              <div className="pd__main">
-                <ProductArt
-                  key={thumbIndex}
-                  product={product}
-                  seedSuffix={thumbIndex}
-                  glow
-                />
-              </div>
-            </Reveal>
+            <div className="pd__main">
+              <ProductArt key={thumbIndex} product={product} seedSuffix={thumbIndex} glow />
+            </div>
 
             {galleryCount > 1 ? (
               <div className="pd__thumbs" role="tablist" aria-label="Product gallery">
@@ -107,7 +112,7 @@ export default function ProductDetails() {
                     type="button"
                     role="tab"
                     aria-selected={i === thumbIndex}
-                    aria-label={`View angle ${i + 1}`}
+                    aria-label={`View image ${i + 1}`}
                     className={`pd__thumb ${i === thumbIndex ? 'pd__thumb--active' : ''}`.trim()}
                     onClick={() => setThumbIndex(i)}
                   >
@@ -121,89 +126,122 @@ export default function ProductDetails() {
           {/* Info */}
           <div className="pd__info">
             <Reveal>
-              <p className="eyebrow">{label}</p>
+              <p className="eyebrow">
+                {label === categoryLabel ? categoryLabel : `${categoryLabel} · ${label}`}
+              </p>
             </Reveal>
-            <Reveal delay={70}>
+            <Reveal delay={60}>
               <h1 className="pd__name">{product.name}</h1>
             </Reveal>
-            <Reveal delay={130}>
-              <span className="separator pd__sep" aria-hidden="true" />
+            <Reveal delay={110}>
+              <p className="pd__price">{formatPrice(product.price)}</p>
             </Reveal>
-            <Reveal delay={170}>
-              <p className="pd__price price">{formatPrice(product.price)}</p>
-            </Reveal>
-            <Reveal delay={220}>
+            <Reveal delay={160}>
               <p className="pd__desc">{product.description}</p>
             </Reveal>
 
-            <Reveal delay={270}>
+            <Reveal delay={200}>
               <p className={`pd__stock ${soldOut ? 'pd__stock--out' : ''} ${low ? 'pd__stock--low' : ''}`.trim()}>
                 <span className="pd__stock-dot" aria-hidden="true" />
                 {stockLabel}
               </p>
             </Reveal>
 
-            <Reveal delay={320}>
-              <div className="pd__purchase">
-                <QuantityStepper
-                  value={qty}
-                  min={1}
-                  max={soldOut ? 1 : product.stock}
-                  onDecrement={() => changeQty(Math.max(1, qty - 1))}
-                  onIncrement={() => changeQty(Math.min(product.stock, qty + 1))}
-                  label={`Quantity of ${product.name}`}
-                />
-                <button
-                  type="button"
-                  className={`btn ${added ? 'btn--gold' : 'btn--primary'} pd__add`.trim()}
-                  onClick={handleAdd}
-                  disabled={soldOut}
-                >
-                  {soldOut ? 'Sold Out' : added ? 'Added ✓' : 'Add to Cart'}
-                </button>
-              </div>
-            </Reveal>
+            <div className="pd__purchase" ref={purchaseRef}>
+              <QuantityStepper
+                value={qty}
+                min={1}
+                max={soldOut ? 1 : product.stock}
+                onDecrement={() => changeQty(Math.max(1, qty - 1))}
+                onIncrement={() => changeQty(Math.min(product.stock, qty + 1))}
+                label={`Quantity of ${product.name}`}
+              />
+              <button
+                type="button"
+                className={`btn btn--primary pd__add ${added ? 'btn--added' : ''}`.trim()}
+                onClick={handleAdd}
+                disabled={soldOut}
+              >
+                {soldOut ? 'Sold out' : added ? 'Added to cart' : 'Add to cart'}
+              </button>
+            </div>
 
             {added ? (
-              <Reveal delay={60}>
-                <Link to="/cart" className="link-underline pd__view-cart">
-                  View cart &amp; checkout
-                </Link>
-              </Reveal>
+              <p className="pd__added">
+                Added. <Link to="/cart" className="link-arrow">View cart</Link>
+              </p>
             ) : null}
 
-            {product.material ? (
-              <Reveal delay={360}>
-                <p className="pd__material">Finish — {product.material}</p>
-              </Reveal>
-            ) : null}
+            <ul className="pd__assurances">
+              <li>Complimentary delivery across Egypt</li>
+              <li>Order confirmed by our team before dispatch</li>
+              <li>{product.material ? `Finish — ${product.material}` : 'Hand-finished by our atelier'}</li>
+            </ul>
 
             {product.details && product.details.length ? (
-              <Reveal delay={400}>
-                <div className="pd__details">
-                  <h2 className="pd__details-title">The Details</h2>
-                  <ul>
+              <div className="acc">
+                <details open>
+                  <summary className="acc__head">
+                    <span>Details &amp; specification</span>
+                    <span className="acc__icon" aria-hidden="true" />
+                  </summary>
+                  <ul className="acc__list">
                     {product.details.map((d) => (
                       <li key={d}>{d}</li>
                     ))}
                   </ul>
-                </div>
-              </Reveal>
+                </details>
+
+                <details>
+                  <summary className="acc__head">
+                    <span>Delivery</span>
+                    <span className="acc__icon" aria-hidden="true" />
+                  </summary>
+                  <div className="acc__body">
+                    <p>
+                      Complimentary delivery across Egypt. Your order is confirmed by our team
+                      before it leaves the atelier.
+                    </p>
+                  </div>
+                </details>
+
+                <details>
+                  <summary className="acc__head">
+                    <span>Enquiries</span>
+                    <span className="acc__icon" aria-hidden="true" />
+                  </summary>
+                  <div className="acc__body">
+                    <p>
+                      Questions on this piece? Write to us through Instagram or TikTok and we will
+                      come back to you with details.
+                    </p>
+                  </div>
+                </details>
+              </div>
             ) : null}
           </div>
         </div>
       </div>
 
       {related.length > 0 ? (
-        <section className="section" aria-label="Related products">
+        <section className="section" aria-label="Related pieces">
           <div className="container">
             <SectionHeading eyebrow="Complementary" title="You may also consider" />
-            <div className="shop-grid">
-              <ProductGrid products={related} />
-            </div>
+            <ProductGrid products={related} staggerStep={3} className="product-grid--3" />
           </div>
         </section>
       ) : null}
+
+      {/* Mobile sticky purchase bar */}
+      <div className={`buybar ${showBar && !soldOut ? 'buybar--on' : ''}`} aria-hidden={!showBar}>
+        <div className="buybar__info">
+          <p className="buybar__name">{product.name}</p>
+          <p className="buybar__price">{formatPrice(product.price)}</p>
+        </div>
+        <button type="button" className="btn btn--primary buybar__btn" onClick={() => addItem(product, qty)}>
+          Add to cart
+        </button>
+      </div>
     </div>
   )
 }

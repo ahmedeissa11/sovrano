@@ -11,7 +11,7 @@ interface FilterTabsProps {
   ariaLabel: string
 }
 
-/** Minimal text-tab filter control with an animated active underline. */
+/** Text-chip filter control with a filled active state. */
 export default function FilterTabs({ options, activeId, onChange, ariaLabel }: FilterTabsProps) {
   return (
     <div className="ftabs" role="tablist" aria-label={ariaLabel}>

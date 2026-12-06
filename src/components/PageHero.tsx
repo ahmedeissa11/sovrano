@@ -13,11 +13,13 @@ interface PageHeroProps {
   ctaTo?: string
   height?: 'lg' | 'md'
   artMode?: ArtMode
+  /** Optional line of small meta shown bottom-right (e.g. "6 pieces"). */
+  meta?: string
 }
 
 /**
- * Full-bleed editorial hero used to open category and content pages.
- * Cinematic image with a controlled dark gradient for text legibility.
+ * Full-bleed editorial banner used to open category and content pages.
+ * Dark photography, ivory type, one controlled gradient for legibility.
  */
 export default function PageHero({
   eyebrow,
@@ -29,6 +31,7 @@ export default function PageHero({
   ctaTo,
   height = 'lg',
   artMode = 'watch',
+  meta,
 }: PageHeroProps) {
   return (
     <section className={`pagehero pagehero--${height}`}>
@@ -43,24 +46,25 @@ export default function PageHero({
       <div className="pagehero__overlay" aria-hidden="true" />
       <div className="pagehero__content container">
         <Reveal>
-          <p className="eyebrow pagehero__eyebrow">{eyebrow}</p>
+          <p className="eyebrow eyebrow--light pagehero__eyebrow">{eyebrow}</p>
         </Reveal>
         <Reveal delay={80}>
           <h1 className="pagehero__title">{title}</h1>
         </Reveal>
         {subtitle ? (
-          <Reveal delay={160}>
+          <Reveal delay={150}>
             <p className="pagehero__subtitle">{subtitle}</p>
           </Reveal>
         ) : null}
         {ctaLabel && ctaTo ? (
-          <Reveal delay={240}>
-            <Link to={ctaTo} className="btn btn--ghost pagehero__cta">
+          <Reveal delay={210}>
+            <Link to={ctaTo} className="btn btn--light pagehero__cta">
               {ctaLabel}
             </Link>
           </Reveal>
         ) : null}
       </div>
+      {meta ? <span className="pagehero__meta">{meta}</span> : null}
     </section>
   )
 }

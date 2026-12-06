@@ -10,38 +10,49 @@ export default function Hero() {
       <div className="hero__media">
         <ProductImage
           src={HERO_IMG}
-          alt="A SOVRANO luxury automatic watch in dramatic low light"
+          alt="A gold WAQT automatic watch photographed on black volcanic stone"
           eager
           fallback={<BrandArt mode="watch" seed="hero" glow />}
         />
       </div>
       <div className="hero__overlay" aria-hidden="true" />
 
-      <div className="hero__content container">
-        <p className="eyebrow hero__eyebrow">SOVRANO · Maison Horlogère</p>
-        <h1 className="hero__title">
-          Time is the only
-          <br />
-          true luxury.
-        </h1>
-        <span className="separator separator--center hero__sep" aria-hidden="true" />
-        <p className="hero__subtitle">
-          Watches and accessories forged in shadow and champagne light — for those whose
-          presence speaks before they do.
-        </p>
-        <div className="hero__cta">
-          <Link to="/watches" className="btn btn--primary">
-            Discover Watches
-          </Link>
-          <Link to="/shop" className="btn btn--ghost">
-            Shop the Maison
-          </Link>
+      <div className="hero__inner container">
+        <div className="hero__content">
+          <p className="eyebrow hero__eyebrow">WAQT · Maison Horlogère</p>
+          <h1 className="hero__title">
+            Time, kept
+            <br />
+            beautifully.
+          </h1>
+          <p className="hero__subtitle">
+            Automatic watches and fine jewellery, made in small numbers and finished by hand.
+          </p>
+          <div className="hero__cta">
+            <Link to="/watches" className="btn btn--light">
+              Explore watches
+            </Link>
+            <Link to="/shop" className="link-arrow hero__link">
+              The full collection
+            </Link>
+          </div>
+        </div>
+
+        <div className="hero__meta">
+          <div className="hero__meta-item">
+            <span className="hero__meta-k">Delivery</span>
+            <span className="hero__meta-v">Across Egypt</span>
+          </div>
+          <div className="hero__meta-item">
+            <span className="hero__meta-k">Prices</span>
+            <span className="hero__meta-v">In EGP</span>
+          </div>
         </div>
       </div>
 
       <a className="hero__scroll" href="#collections" aria-label="Scroll to collections">
-        <span className="hero__scroll-line" aria-hidden="true" />
         <span className="hero__scroll-text">Scroll</span>
+        <span className="hero__scroll-line" aria-hidden="true" />
       </a>
     </section>
   )

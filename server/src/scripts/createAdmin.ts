@@ -1,5 +1,5 @@
 /**
- * Bootstraps the SOVRANO admin user in Supabase Auth.
+ * Bootstraps the WAQT admin user in Supabase Auth.
  *
  *   npm run admin:create
  *

@@ -35,7 +35,7 @@ export default function ProductImage({ src, alt, eager, fallback, className = ''
                 <path d="M11 1 L21 11 L11 21 L1 11 Z" stroke="currentColor" strokeWidth="1" />
               </svg>
             </span>
-            <span className="pimg__fallback-text">SOVRANO</span>
+            <span className="pimg__fallback-text">WAQT</span>
           </div>
         )}
       </>

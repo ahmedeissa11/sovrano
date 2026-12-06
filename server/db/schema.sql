@@ -1,5 +1,5 @@
 -- ============================================================================
--- SOVRANO — PostgreSQL schema for Supabase
+-- WAQT — PostgreSQL schema for Supabase
 -- Run this in the Supabase SQL Editor (or via `npm run db:migrate`). Idempotent.
 -- ============================================================================
 
