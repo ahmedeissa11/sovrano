@@ -1,8 +1,8 @@
 {
-  "name": "sovrano-api",
+  "name": "waqt-api",
   "version": "1.0.0",
   "private": true,
-  "description": "SOVRANO — backend API (Express + TypeScript) with Supabase/PostgreSQL",
+  "description": "WAQT — backend API (Express + TypeScript) with Supabase/PostgreSQL",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

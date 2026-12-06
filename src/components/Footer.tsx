@@ -4,20 +4,19 @@ import Logo from './Logo'
 
 const FOOTER_LINKS: { heading: string; links: { label: string; to: string }[] }[] = [
   {
-    heading: 'Maison',
+    heading: 'Collections',
     links: [
-      { label: 'Shop All', to: '/shop' },
+      { label: 'All pieces', to: '/shop' },
       { label: 'Watches', to: '/watches' },
-      { label: 'Accessories', to: '/accessories' },
-      { label: 'About', to: '/about' },
+      { label: 'Jewellery', to: '/accessories' },
     ],
   },
   {
-    heading: 'Client Care',
+    heading: 'Client care',
     links: [
-      { label: 'Shopping Cart', to: '/cart' },
+      { label: 'The house', to: '/about' },
+      { label: 'Cart', to: '/cart' },
       { label: 'Checkout', to: '/checkout' },
-      { label: 'Contact', to: '/about' },
     ],
   },
 ]
@@ -41,42 +40,46 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <div className="container footer__inner">
+      <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <Logo subtitle="Maison Horlogère" />
+            <Logo onDark subtitle="Fine Watches & Jewellery" />
             <p className="footer__statement">
-              Premium watches and accessories, crafted for those who command quiet power.
+              Watches and jewellery made in measured numbers, finished by hand, and built to be
+              kept for a lifetime.
             </p>
-
-            <form className="footer__newsletter" onSubmit={onSubscribe} noValidate>
-              <label htmlFor="footer-email" className="footer__newsletter-label">
-                Join the list
-              </label>
-              <div className="footer__newsletter-field">
-                <input
-                  id="footer-email"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder="Email address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  aria-invalid={!!error}
-                  aria-describedby={error ? 'footer-email-error' : undefined}
-                />
-                <button type="submit" className="btn btn--sm btn--gold">
-                  Subscribe
-                </button>
-              </div>
-              {error ? (
-                <p id="footer-email-error" className="footer__form-error">
-                  {error}
-                </p>
-              ) : null}
-              {done ? <p className="footer__form-ok">Welcome to the Maison.</p> : null}
-            </form>
           </div>
+
+          <form className="footer__newsletter" onSubmit={onSubscribe} noValidate>
+            <label htmlFor="footer-email" className="footer__newsletter-label">
+              Join the list
+            </label>
+            <p className="footer__newsletter-note">
+              New pieces and private previews, a few times a year.
+            </p>
+            <div className="footer__newsletter-field">
+              <input
+                id="footer-email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder="Email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={!!error}
+                aria-describedby={error ? 'footer-email-error' : undefined}
+              />
+              <button type="submit" className="btn btn--light btn--sm">
+                Subscribe
+              </button>
+            </div>
+            {error ? (
+              <p id="footer-email-error" className="footer__form-error">
+                {error}
+              </p>
+            ) : null}
+            {done ? <p className="footer__form-ok">You are on the list.</p> : null}
+          </form>
 
           <nav className="footer__nav" aria-label="Footer">
             {FOOTER_LINKS.map((col) => (
@@ -97,60 +100,26 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <p className="footer__copy">
-            © {new Date().getFullYear()} SOVRANO. All rights reserved.
-          </p>
-          <p className="footer__locale">Maison Horlogère · Est. MMXXV</p>
-        </div>
-
-        <div className="footer__social">
-          <a
-            className="footer__social-link"
-            href="https://www.instagram.com/sovrano_111?igsh=MTFxOWNnMXlzMWhlMA%3D%3D&utm_source=qr"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SOVRANO on Instagram"
-          >
-            <svg
-              className="footer__social-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-              focusable="false"
+          <p className="footer__copy">© {new Date().getFullYear()} WAQT. All rights reserved.</p>
+          <div className="footer__social">
+            <a
+              className="footer__social-link"
+              href="https://www.instagram.com/sovrano_111?igsh=MTFxOWNnMXlzMWhlMA%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            <span>Instagram</span>
-          </a>
-
-          <a
-            className="footer__social-link"
-            href="https://www.tiktok.com/@sovrano_111"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SOVRANO on TikTok"
-          >
-            <svg
-              className="footer__social-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              focusable="false"
+              Instagram
+            </a>
+            <a
+              className="footer__social-link"
+              href="https://www.tiktok.com/@sovrano_111"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <path d="M14 4v9.2" />
-              <path d="M14 4c.5 2.2 2.2 3.7 4.3 4" />
-              <circle cx="10.2" cy="13.7" r="3.3" />
-            </svg>
-            <span>TikTok</span>
-          </a>
+              TikTok
+            </a>
+          </div>
+          <p className="footer__locale">Cairo · Egypt</p>
         </div>
       </div>
     </footer>

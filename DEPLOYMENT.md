@@ -1,4 +1,4 @@
-# SOVRANO — Production Deployment Guide
+# WAQT — Production Deployment Guide
 
 ## Architecture
 
@@ -11,7 +11,7 @@ Vercel (frontend)  →  Render (backend API)  →  Supabase (PostgreSQL + Auth +
 ## 1. Backend → Render
 
 1. Go to **https://render.com** → New → **Web Service**
-2. Connect your GitHub repo: `ahmedeissa11/sovrano`
+2. Connect your GitHub repo: `ahmedeissa11/waqt`
 3. Settings:
    - **Root Directory:** `server`
    - **Build Command:** `npm install && npm run build`
@@ -26,18 +26,18 @@ Vercel (frontend)  →  Render (backend API)  →  Supabase (PostgreSQL + Auth +
 | `PORT` | `4000` (Render auto-detects, but set explicitly) |
 | `SUPABASE_URL` | Your Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Your Supabase service-role key |
-| `CORS_ORIGIN` | `https://sovrano.vercel.app` (your Vercel URL, set after Step 2) |
-| `ADMIN_EMAIL` | `admin@sovrano.local` |
+| `CORS_ORIGIN` | `https://waqt.vercel.app` (your Vercel URL, set after Step 2) |
+| `ADMIN_EMAIL` | `admin@waqt.local` |
 | `ADMIN_PASSWORD` | Your admin password |
 
-5. Deploy. Note the URL: `https://sovrano-api.onrender.com` (example)
+5. Deploy. Note the URL: `https://waqt-api.onrender.com` (example)
 
 ---
 
 ## 2. Frontend → Vercel
 
 1. Go to **https://vercel.com** → New Project
-2. Import repo: `ahmedeissa11/sovrano`
+2. Import repo: `ahmedeissa11/waqt`
 3. Settings (auto-detected from `vercel.json`):
    - **Framework:** Vite
    - **Build Command:** `npm run build`
@@ -49,7 +49,7 @@ Vercel (frontend)  →  Render (backend API)  →  Supabase (PostgreSQL + Auth +
 |----------|-------|
 | `VITE_SUPABASE_URL` | Your Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Your Supabase anon/publishable key |
-| `VITE_API_URL` | `https://sovrano-api.onrender.com/api` (your Render URL + `/api`) |
+| `VITE_API_URL` | `https://waqt-api.onrender.com/api` (your Render URL + `/api`) |
 
 5. Deploy.
 
@@ -57,7 +57,7 @@ Vercel (frontend)  →  Render (backend API)  →  Supabase (PostgreSQL + Auth +
 
 ## 3. Post-Deployment
 
-1. After Vercel deploys, copy your Vercel URL (e.g., `https://sovrano.vercel.app`)
+1. After Vercel deploys, copy your Vercel URL (e.g., `https://waqt.vercel.app`)
 2. Go back to Render → Environment → update `CORS_ORIGIN` to your Vercel URL
 3. Redeploy Render (or it auto-restarts)
 4. Run `npm run admin:create` on the backend (via Render shell or locally) to ensure the admin user exists

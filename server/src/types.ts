@@ -1,5 +1,5 @@
 /**
- * SOVRANO API — domain types.
+ * WAQT API — domain types.
  *
  * This is the canonical backend shape. The frontend maps it to its own
  * `Product` via an adapter (see frontend src/services/productAdapter.ts).

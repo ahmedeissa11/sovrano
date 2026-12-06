@@ -1,7 +1,7 @@
 import type { Product } from '../types'
 
 /**
- * SOVRANO catalogue.
+ * WAQT catalogue.
  *
  * Data lives here, fully separated from UI components. When a backend exists,
  * this file can be replaced by an API call returning the same `Product` shape

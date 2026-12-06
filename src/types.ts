@@ -1,4 +1,4 @@
-// SOVRANO — domain types
+// WAQT — domain types
 // Product data is intentionally separated from the UI (see src/data/products.ts).
 // These types are shaped to be easy to connect to a real backend later.
 

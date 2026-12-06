@@ -7,7 +7,7 @@ import { logger } from './utils/logger'
 const app = createApp()
 
 const server = app.listen(env.port, '0.0.0.0', () => {
-  logger.info(`SOVRANO API listening on http://0.0.0.0:${env.port} (${env.nodeEnv})`)
+  logger.info(`WAQT API listening on http://0.0.0.0:${env.port} (${env.nodeEnv})`)
   // Ensure the product-images storage bucket exists (Supabase only).
   if (isSupabaseConfigured) {
     ensureBucket().catch((e) => logger.warn(`Storage bucket setup skipped: ${(e as Error).message}`))

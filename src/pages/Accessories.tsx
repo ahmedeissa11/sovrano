@@ -18,7 +18,7 @@ export default function Accessories() {
     () =>
       SUBCATEGORIES.map((sub) => ({
         id: sub,
-        label: sub === 'All' ? 'All' : sub,
+        label: sub === 'All' ? 'All jewellery' : sub,
         count: sub === 'All' ? all.length : all.filter((p) => p.subcategory === sub).length,
       })),
     [all],
@@ -32,45 +32,46 @@ export default function Accessories() {
   return (
     <div className="page-fade">
       <PageHero
-        eyebrow="Accessories"
+        eyebrow="Jewellery"
         title="The weight of intention."
-        subtitle="Bracelets, chains, and rings shaped by hand in gold and onyx — objects of quiet authority designed to be worn and inherited."
+        subtitle="Bracelets, chains and rings shaped in gold and onyx — objects of quiet authority, made to be worn and inherited."
         image="/images/accessories.jpg"
-        imageAlt="SOVRANO gold accessories arranged on dark slate"
+        imageAlt="Gold WAQT chain, signet ring and bracelet on dark slate"
         height="lg"
         artMode="ring"
+        meta={`${all.length} pieces`}
       />
 
-      <section className="section" aria-label="Accessories collection">
-        <div className="container">
-          <div className="shop-toolbar">
-            <Reveal>
-              <FilterTabs
-                options={options}
-                activeId={active}
-                onChange={(id) => setActive(id as AccessoryFilter)}
-                ariaLabel="Filter accessories"
-              />
-            </Reveal>
-            <Reveal>
-              <p className="shop-count">
-                {list.length} {list.length === 1 ? 'piece' : 'pieces'}
-              </p>
-            </Reveal>
+      <div className="shop-bar">
+        <div className="container shop-bar__inner">
+          <Reveal>
+            <FilterTabs
+              options={options}
+              activeId={active}
+              onChange={(id) => setActive(id as AccessoryFilter)}
+              ariaLabel="Filter jewellery"
+            />
+          </Reveal>
+          <div className="shop-bar__right">
+            <p className="shop-count" aria-live="polite">
+              {list.length} {list.length === 1 ? 'piece' : 'pieces'}
+            </p>
           </div>
+        </div>
+      </div>
 
-          <div className="shop-grid">
-            {list.length > 0 ? (
-              <ProductGrid products={list} />
-            ) : (
-              <EmptyState
-                title="Nothing here yet"
-                message={`No ${active.toLowerCase()} available at the moment.`}
-                actionLabel="View all accessories"
-                actionTo="/accessories"
-              />
-            )}
-          </div>
+      <section className="section section--tight" aria-label="Jewellery collection">
+        <div className="container">
+          {list.length > 0 ? (
+            <ProductGrid products={list} />
+          ) : (
+            <EmptyState
+              title="Nothing here yet"
+              message={`No ${active.toLowerCase()} available at the moment.`}
+              actionLabel="View all jewellery"
+              actionTo="/accessories"
+            />
+          )}
         </div>
       </section>
     </div>

@@ -1,5 +1,5 @@
 /**
- * Thin fetch wrapper for the SOVRANO API.
+ * Thin fetch wrapper for the WAQT API.
  * Uses relative /api URLs — proxied by Vite to the backend.
  */
 const API_BASE = (import.meta.env.VITE_API_URL ?? '/api').replace(/\/$/, '')

@@ -10,8 +10,8 @@ interface ProductGridProps {
 }
 
 /**
- * Responsive, editorial product grid. Each card is wrapped in a scroll-reveal
- * with an incremental delay so products fade up with a subtle stagger.
+ * Responsive product grid. Each card is wrapped in a scroll-reveal with an
+ * incremental delay so pieces fade up in a subtle stagger.
  */
 export default function ProductGrid({ products, className = '', staggerStep = 4 }: ProductGridProps) {
   if (products.length === 0) return null
@@ -19,7 +19,7 @@ export default function ProductGrid({ products, className = '', staggerStep = 4 
   return (
     <div className={`product-grid ${className}`.trim()}>
       {products.map((product, i) => (
-        <Reveal key={product.id} delay={(i % staggerStep) * 90}>
+        <Reveal key={product.id} delay={(i % staggerStep) * 70}>
           <ProductCard product={product} reveal={false} />
         </Reveal>
       ))}

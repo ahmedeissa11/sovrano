@@ -1,6 +1,6 @@
 import type { AccessoryType, Category, Product } from '../types'
 
-/** Shape returned by the SOVRANO API. */
+/** Shape returned by the WAQT API. */
 export interface ApiProduct {
   id: string
   name: string

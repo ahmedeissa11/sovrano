@@ -11,7 +11,7 @@ import { createCustomerRoutes } from './customerRoutes'
 const health: RequestHandler = (_req, res) => {
   res.json({
     status: 'ok',
-    service: 'sovrano-api',
+    service: 'waqt-api',
     db: dbBackend,
     time: new Date().toISOString(),
   })

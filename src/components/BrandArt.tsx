@@ -157,7 +157,7 @@ function Ring() {
  * product or banner image is needed, so the catalogue looks complete and premium
  * even before real photography is supplied.
  */
-export default function BrandArt({ mode, seed = 'sovrano', glow = false, className = '' }: BrandArtProps) {
+export default function BrandArt({ mode, seed = 'waqt', glow = false, className = '' }: BrandArtProps) {
   const uid = useId().replace(/:/g, '')
   const rand = mulberry32(hashSeed(seed))
 
@@ -204,7 +204,7 @@ export default function BrandArt({ mode, seed = 'sovrano', glow = false, classNa
         fill="#6e695f"
         opacity="0.55"
       >
-        SOVRANO
+        WAQT
       </text>
     </svg>
   )

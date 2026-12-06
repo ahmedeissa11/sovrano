@@ -1,4 +1,4 @@
-# SOVRANO API — Backend (Express + TypeScript + Supabase/PostgreSQL)
+# WAQT API — Backend (Express + TypeScript + Supabase/PostgreSQL)
 
 Layered backend: `routes → controllers → services → repositories → Supabase`.
 

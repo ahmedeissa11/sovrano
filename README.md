@@ -1,4 +1,4 @@
-# SOVRANO — Frontend
+# WAQT — Frontend
 
 Premium luxury watches & accessories e-commerce **frontend** (Vite + React + TypeScript).
 Dark, cinematic, noir-luxury aesthetic. No backend — cart and checkout are frontend-only

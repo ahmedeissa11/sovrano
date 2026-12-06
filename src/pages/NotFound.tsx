@@ -5,13 +5,12 @@ export default function NotFound() {
     <div className="page-fade notfound">
       <div className="container notfound__inner">
         <p className="eyebrow">Error 404</p>
-        <h1 className="notfound__title">Lost in shadow.</h1>
-        <span className="separator separator--center" aria-hidden="true" />
+        <h1 className="notfound__title">Out of time.</h1>
         <p className="notfound__text">
-          The page you seek does not exist — or has been retired from the Maison.
+          The page you are looking for does not exist, or has been retired from the collection.
         </p>
         <Link to="/" className="btn btn--primary">
-          Return Home
+          Return home
         </Link>
       </div>
     </div>
